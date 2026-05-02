@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Votre Chaîne TV</title>
+
+    <link rel="stylesheet" href="https://cdn.plyr.io/3.7.8/plyr.css" />
+    
+    <link rel="stylesheet" href="player-style.css" />
+</head>
+<body>
+
+    <div data-player-hls 
+         data-lien="http://172.20.238.91:8888/stream/index.m3u8" 
+         data-watermark="true" 
+         data-direct="true">
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+    <script src="https://cdn.plyr.io/3.7.8/plyr.polyfilled.js"></script>
+    
+    <script src="player-init.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,125 @@
+/* ============================================================
+   1. IMPORT DES POLICES & VARIABLES
+   ============================================================ */
+/* Import de la police Inter (Google Fonts) */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+:root {
+    /* Couleur principale du player */
+    --plyr-color-main: #00b3ff;
+    
+    /* On force la police moderne sur tous les éléments Plyr */
+    --plyr-font-family: 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    --plyr-font-weight-regular: 400;
+    --plyr-font-weight-bold: 600;
+}
+
+/* ============================================================
+   2. LE CONTENEUR MAÎTRE & TYPOGRAPHIE
+   ============================================================ */
+[data-player-hls] .plyr {
+    /* Force l'application de la police sur tout le player */
+    font-family: var(--plyr-font-family) !important;
+    border-radius: 12px !important;
+    overflow: hidden !important;
+    isolation: isolate;
+    aspect-ratio: 16 / 9;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    /* Améliore le rendu des polices blanches sur fond sombre */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Forçage des arrondis sur la vidéo et son conteneur */
+.plyr__video-wrapper, 
+.plyr video {
+    border-radius: inherit !important;
+}
+
+/* ============================================================
+   3. LOGIQUE D'AFFICHAGE (UI DYNAMIQUE)
+   ============================================================ */
+/* Transition fluide pour le badge et le watermark */
+.plyr__direct-badge, 
+.plyr__watermark {
+    position: absolute;
+    z-index: 10;
+    pointer-events: none;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+    opacity: 1;
+}
+
+/* Cache les éléments quand Plyr masque les contrôles (immersion) */
+.plyr--hide-controls .plyr__direct-badge,
+.plyr--hide-controls .plyr__watermark {
+    opacity: 0;
+    transform: translateY(-5px); 
+}
+
+/* ============================================================
+   4. STYLE DU BADGE "DIRECT"
+   ============================================================ */
+.plyr__direct-badge {
+    top: 20px;
+    left: 20px;
+    background: #e30613;
+    color: white;
+    padding: 6px 14px;
+    /* Force la police sans-serif ici aussi */
+    font-family: var(--plyr-font-family) !important;
+    font-weight: 700;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+/* Petit point clignotant pour le Live */
+.plyr__direct-badge::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    background: white;
+    border-radius: 50%;
+    animation: plyr-blink 1.2s infinite;
+}
+
+@keyframes plyr-blink {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.9); }
+}
+
+/* ============================================================
+   5. STYLE DU WATERMARK (LOGO)
+   ============================================================ */
+.plyr__watermark {
+    top: 20px;
+    right: 20px;
+    width: 100px; /* Ajustez selon la taille de votre logo.svg */
+    height: auto;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));
+    opacity: 0.85;
+}
+
+/* ============================================================
+   6. AMÉLIORATIONS DES CONTRÔLES PLYR
+   ============================================================ */
+/* Donne un peu plus d'ombre aux textes de temps pour la lisibilité */
+.plyr__time {
+    font-size: 13px;
+    font-variant-numeric: tabular-nums; /* Évite que les chiffres bougent */
+}
+
+/* Bouton de lecture central (Overlay) */
+.plyr--video .plyr__control--overlaid {
+    background: rgba(0, 179, 255, 0.8) !important;
+}
+
+/* Effet de zoom fluide sur le bouton Play au survol */
+.plyr--video:hover .plyr__control--overlaid {
+    transform: translate(-50%, -50%) scale(1.08);
+}
